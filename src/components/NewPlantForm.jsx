@@ -1,24 +1,21 @@
 import React from "react";
-import { E } from "vitest/dist/chunks/reporters.6vxQttCV.js";
-import {useState} from "react"
+import {useState} from "react";
 
 
-function NewPlantForm() {
-{/* function for handling submit to add new plant */}
-const[name,setName]=useState("")
-const[price,setPrice]= useState("")
-const[image,setImage]= useState("")
+function NewPlantForm({addPlant}) {
 
-function handleChange(e){
-  const{name,price,image} = e.target
-  
-}
+const [name,setName]= useState("")
+const [price,setPrice]= useState("")
+const [image,setImage]= useState("")
+
+
 
   function handleSubmit(e){
     e.preventDefault()
-      const newPlant ={
+
+    const newPlant ={
     name,
-    imageURL,
+    image,
     price: parseFloat(price)
 
   }
@@ -47,19 +44,19 @@ function handleChange(e){
          name="name"
          placeholder="Plant name"
          value={name} 
-         onChange ={e.target.value}/>
+         onChange ={(e)=>setName(e.target.value)}/>
         <input type="text"
          name="image" 
          placeholder="Image URL" 
          value={image}
-         onchange={handleChange}
+         onChange={(e)=>setImage(e.target.value)}
          />
         <input type="number"
          name="price"
           step="0.01"
            placeholder="Price" 
            value={price}
-           onchange={handleChange}/>
+           onChange={(e)=>setPrice(e.target.value)}/>
         <button type="submit">Add Plant</button>
       </form>
     </div>

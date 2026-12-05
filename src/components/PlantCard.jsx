@@ -1,11 +1,11 @@
 import React from "react";
 
-function PlantCard({plants,plantName,plantImage,plantPrice,plantId}) {
+function PlantCard({plant}) {
   return (
     <li className="card" data-testid="plant-item">
-      <img src={plants.imageURL} alt={"plant name"} />
-      <h4>{plants.name}</h4>
-      <p>Price: {plants.price}</p>
+      <img src={plant.image} alt={plant.name} />
+      <h4>{plant.name}</h4>
+      <p>Price: {plant.price}</p>
       {true ? (
         <button className="primary">In Stock</button>
       ) : (
