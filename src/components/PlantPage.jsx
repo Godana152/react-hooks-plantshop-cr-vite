@@ -7,8 +7,9 @@ function PlantPage() {
     const[plants,setPlants] = useState([])
     const[search,setSearch] = useState("")
  
-  useEffect(()=>{ fetch("http://localhost:6001/plants")
-  .then((r)=>{
+  useEffect(()=>{ 
+      fetch("http://localhost:6001/plants")
+      .then((r)=>{
     if(!r.ok){
       throw new Error("failed to fetch the plants")
     }
@@ -26,12 +27,13 @@ function PlantPage() {
   }
 
 const plantToDisplay = plants.filter((plant)=>{
-  plant.name.toLowerCase().includes(search.toLowerCase())
+  return (plant.name.toLowerCase().includes(search.toLowerCase()))
+  
 })
 
   return (
     <main>
-      <NewPlantForm />
+      <NewPlantForm addPlant={addPlant} />
       <Search search={search} onSearchChange={setSearch}/>
       <PlantList plants={plantToDisplay} />
     </main>

@@ -16,7 +16,7 @@ const [image,setImage]= useState("")
     const newPlant ={
     name,
     image,
-    price: parseFloat(price)
+    price
 
   }
 
@@ -33,7 +33,12 @@ const [image,setImage]= useState("")
       }
       return r.json();
     })
-    .then((newPlant)=>addPlant(newPlant))
+    .then((newPlant)=>{addPlant(newPlant)
+      setName("")
+      setImage("")
+      setPrice("")
+    })
+    .catch((err)=>console.error(err))
   }
 
   return (

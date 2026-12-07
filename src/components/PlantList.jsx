@@ -7,7 +7,8 @@ function PlantList({plants}) {
   return (
     <ul className="cards">
       {/* render PlantCards components in here */}
-      {plants.map((plant)=> {(<PlantCard 
+      {plants.map((plant)=> {
+        return (<PlantCard 
       key={plant.id}
       plant={plant}
       />)})}
